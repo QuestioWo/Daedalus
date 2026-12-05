@@ -6,12 +6,12 @@ In the output of the emulator after running this horrid program, there will be a
 ```
 *--*--*--*--*
 |  |        |
-*  *--*--*  *
-|        |  |
-*--*--*  *  *
-|     |  |  |
+*  *  *--*--*
+|  |        |
+*  *  *--*  *
+|  |  |     |
 *  *--*  *  *
-|           |
+|        |  |
 *--*--*--*--*
 ```
 
@@ -19,37 +19,37 @@ For a more complex example, here is a 16x16 with a seed of `1234` :
 
 ```
 *--*--*--*--*--*--*--*--*--*--*--*--*--*--*--*--*
-|  |              |     |                       |
-*  *--*--*  *  *--*  *  *  *  *--*--*--*  *--*--*
-|        |  |        |  |  |     |        |     |
-*--*--*  *  *--*--*--*  *  *--*  *--*--*--*  *  *
-|     |  |     |     |  |  |     |     |     |  |
-*  *  *  *--*  *  *  *  *  *  *--*  *  *  *--*  *
-|  |  |     |  |  |  |     |        |  |  |     |
-*  *--*--*  *  *--*  *--*--*--*--*--*  *  *  *  *
-|     |     |  |        |           |  |  |  |  |
-*  *  *  *--*  *  *--*--*  *  *--*  *  *  *  *  *
-|  |  |  |  |  |  |     |  |     |  |     |  |  |
-*  *  *  *  *  *  *  *  *  *--*  *--*--*--*  *--*
-|  |  |  |     |     |  |     |           |     |
-*  *  *  *  *--*  *--*  *  *--*--*--*  *  *--*  *
-|  |     |     |     |     |           |  |     |
-*  *--*--*--*  *--*--*  *--*  *--*  *--*--*  *  *
-|     |     |        |  |  |  |     |     |  |  |
-*--*  *  *--*--*--*  *  *  *  *--*--*  *  *  *--*
-|     |           |  |     |  |        |  |     |
-*  *--*--*  *--*--*  *--*  *  *  *--*--*  *--*  *
-|  |        |     |     |  |     |        |     |
-*  *  *  *--*  *  *--*  *--*--*--*  *--*--*  *--*
-|  |  |        |  |     |        |  |     |     |
-*  *--*--*--*  *  *  *--*  *--*  *  *  *  *--*  *
-|           |  |  |  |     |     |  |  |        |
-*--*--*--*  *  *  *  *  *--*--*  *  *  *--*--*  *
-|           |  |        |     |     |     |     |
-*  *--*--*--*--*--*--*  *  *  *--*  *--*  *  *--*
-|        |           |  |  |  |     |     |     |
-*--*--*  *  *--*--*  *--*  *  *--*--*  *--*--*  *
-|           |              |           |        |
+|  |        |                                   |
+*  *--*--*  *  *--*--*--*--*--*--*--*  *--*--*  *
+|  |        |     |  |                 |        |
+*  *  *--*--*--*  *  *  *--*--*--*--*--*  *--*--*
+|  |           |     |     |     |        |     |
+*  *  *--*--*  *--*  *--*  *--*  *  *--*--*--*  *
+|  |  |     |           |     |     |           |
+*  *--*  *  *--*  *--*--*--*  *  *--*--*--*  *  *
+|        |     |  |     |     |  |           |  |
+*--*--*--*--*  *--*  *  *  *--*  *  *--*--*--*  *
+|  |           |     |     |        |           |
+*  *  *--*--*--*  *--*--*--*  *--*--*--*--*--*--*
+|  |  |        |        |        |              |
+*  *  *--*--*  *  *--*  *--*--*--*  *--*--*--*  *
+|  |        |     |  |  |              |        |
+*  *--*--*  *--*  *  *  *  *--*--*--*--*  *--*  *
+|        |     |     |     |        |     |     |
+*  *  *--*--*  *--*  *--*--*  *--*  *  *--*--*--*
+|  |           |     |        |     |           |
+*  *--*--*--*--*  *--*--*  *  *--*--*--*--*--*  *
+|     |        |  |     |  |  |              |  |
+*--*  *  *--*  *  *  *  *--*  *  *  *--*  *--*  *
+|  |     |     |     |     |     |     |  |     |
+*  *--*--*  *--*--*--*--*  *--*--*--*  *  *  *--*
+|        |     |        |  |           |  |     |
+*  *--*  *--*  *--*--*  *  *  *--*--*  *--*--*  *
+|     |     |        |        |        |        |
+*  *--*--*  *--*--*  *--*--*--*--*--*--*  *--*  *
+|  |           |     |     |     |        |  |  |
+*  *  *--*--*--*  *--*  *  *  *  *  *--*--*  *  *
+|  |                    |     |     |           |
 *--*--*--*--*--*--*--*--*--*--*--*--*--*--*--*--*
 ```
 
@@ -61,9 +61,9 @@ It can be made to run in the original emulator by exporting it to Raw Compatible
 ## Changing the output
 The output of the maze will be the same for each running, unless some constant values are changed. 
 
-The values that can be changed without incident are `height`, `width` and `seed`. These can all be found at the bottom of the file denoted by the `parameters` comment on line `733`. The `seed` will change the maze design as it changes the random number generator's seed. The `width` and `height` will, of course, change the widths and heights of the mazes generated. 
+The values that can be changed without incident are `height`, `width` and `seed`. These can all be found at the bottom of the file denoted by the `parameters` comment on line `768`. The `seed` will change the maze design as it changes the random number generator's seed. The `width` and `height` will, of course, change the widths and heights of the mazes generated. 
 
-There does exist combinations of maximum widths and heights. As of v1.1, that limit is a number of cells of around 7211 cells. This is due to the program taking `0x279`, aka 633 cells of memory, and each additional cells requiring nine cells of memory as well - 2 for its position in the stack and 7 for its coordinate and boolean wall values. this limit can be achieved by running the program with the parameters of `height` = 1 and `width` = 7211, using up to and including `0xfff9`. Alternatively, for a more interesting maze than just a corridor, a maze of size 84x85 can be used as the parameters, using up to and including `0xfd7a`.
+There does exist combinations of maximum widths and heights. As of v1.1, that limit is a number of cells of around 12968 cells. This is due to the program taking `0x2b8`, aka 696 cells of memory, and each additional cells requiring five cells of memory as well - 2 for its position in the stack and 3 for its coordinate and boolean wall values. this limit can be achieved by running the program with the parameters of `height` = 1 and `width` = 12968, using up to and including `0xfffd`. Alternatively, for a more interesting maze than just a corridor, a maze of size 113x114 can be used as the parameters, using up to and including `0xfe4f`.
 
 ## `main.py`
 This contains a python version of the Sigma16 program for better understanding of the program. This can be ran using `python3 main.py` and requires no extra libraries. It can be modified in a similar way to Sigma16 version; changing the values of the `width`, `height`, and `seed` variables.

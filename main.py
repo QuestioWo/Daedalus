@@ -16,12 +16,12 @@ ceiling = "--"
 corner = "*"
 gap = "  "
 
-m = 31
-a = 17
-c = 13
+m = 10903
+a = 3
+c = 1
 seed = 1234
 
-cell_length = 7
+cell_length = 3
 
 def build(width, height) :
 	for i in range(height) :
@@ -31,15 +31,10 @@ def build(width, height) :
 
 			cells.append(0) #visited = 2
 
-			cells.append(0) #N = 3
-			cells.append(0) #E = 4
-			cells.append(0) #S = 5
-			cells.append(0) #W = 6
-
 def print_cells() :
 	for i in range(height) :
 		for j in range(width) :
-			if cells[(i * cell_length * width) + j * cell_length + 3] == 0 :
+			if (cells[(i * cell_length * width) + j * cell_length + 2] & 0b00010) == 0 :
 				if cells[(i * cell_length * width) + j * cell_length + 1] == 0 :
 					print(corner, end="")
 				
@@ -53,13 +48,13 @@ def print_cells() :
 		print("")
 
 		for j in range(width) :
-			if cells[(i * cell_length * width) + j * cell_length + 6] == 0 :
+			if (cells[(i * cell_length * width) + j * cell_length + 2] & 0b10000) == 0 :
 				print(wall + gap, end="")
 			else :
 				print(" " + gap, end="")
 
 			if cells[(i * cell_length * width) + j * cell_length + 1] == width - 1 :
-				if cells[(i * cell_length * width) + j * cell_length + 4] == 0 :
+				if (cells[(i * cell_length * width) + j * cell_length + 2] & 0b00100) == 0 :
 					print(wall, end="")
 				else :
 					print(" ", end="")
@@ -68,7 +63,7 @@ def print_cells() :
 			if cells[(i * cell_length * width) + j * cell_length] == height - 1 :
 				if j == 0 :
 					print("")
-				if cells[(i * cell_length * width) + j * cell_length + 5] == 0 :
+				if (cells[(i * cell_length * width) + j * cell_length + 2] & 0b01000) == 0 :
 					if cells[(i * cell_length * width) + j * cell_length + 1] == 0 :
 						print(corner, end="")
 					
@@ -94,7 +89,7 @@ def generateMaze(cell_y, cell_x, first=False):
 
 	# recusive step
 	else :
-		cells[(cell_y * cell_length * width) + cell_x * cell_length + 2] = 1
+		cells[(cell_y * cell_length * width) + cell_x * cell_length + 2] |= 0b00001
 		chosen_cell = None
 
 		while True :
@@ -117,32 +112,32 @@ def generateMaze(cell_y, cell_x, first=False):
 
 def choose_cell(cell_y, cell_x, random_int) :
 	bad = True
-	if cell_y > 0 and not cells[(((cell_y - 1) * cell_length) * width) + cell_x * cell_length + 2] :
+	if cell_y > 0 and not cells[(((cell_y - 1) * cell_length) * width) + cell_x * cell_length + 2] & 0b00001 :
 		bad = False
 		if random_int == 0 :
-			cells[(cell_y * cell_length * width) + cell_x * cell_length + 3] = 1
-			cells[(((cell_y - 1) * cell_length) * width) + cell_x * cell_length + 5] = 1
+			cells[(cell_y * cell_length * width) + cell_x * cell_length + 2] |= 0b00010
+			cells[(((cell_y - 1) * cell_length) * width) + cell_x * cell_length + 2] |= 0b01000
 			return (cell_y - 1, cell_x)
 
-	if cell_x < width - 1 and not cells[(cell_y * cell_length * width) + ((cell_x + 1) * cell_length) + 2] :
+	if cell_x < width - 1 and not cells[(cell_y * cell_length * width) + ((cell_x + 1) * cell_length) + 2] & 0b00001 :
 		bad = False
 		if random_int == 1 :
-			cells[(cell_y * cell_length * width) + cell_x * cell_length + 4] = 1
-			cells[(cell_y * cell_length * width) + ((cell_x + 1) * cell_length) + 6] = 1
+			cells[(cell_y * cell_length * width) + cell_x * cell_length + 2] |= 0b00100
+			cells[(cell_y * cell_length * width) + ((cell_x + 1) * cell_length) + 2] |= 0b10000
 			return (cell_y, cell_x + 1)
 
-	if cell_y < height - 1 and not cells[(((cell_y + 1) * cell_length) * width) + cell_x * cell_length + 2] :
+	if cell_y < height - 1 and not cells[(((cell_y + 1) * cell_length) * width) + cell_x * cell_length + 2] & 0b00001 :
 		bad = False
 		if random_int == 2 :
-			cells[(cell_y * cell_length * width) + cell_x * cell_length + 5] = 1
-			cells[(((cell_y + 1) * cell_length) * width) + cell_x * cell_length + 3] = 1
+			cells[(cell_y * cell_length * width) + cell_x * cell_length + 2] |= 0b01000
+			cells[(((cell_y + 1) * cell_length) * width) + cell_x * cell_length + 2] |= 0b00010
 			return (cell_y + 1, cell_x)
 
-	if cell_x > 0 and not cells[(cell_y * cell_length * width) + ((cell_x - 1) * cell_length) + 2] :
+	if cell_x > 0 and not cells[(cell_y * cell_length * width) + ((cell_x - 1) * cell_length) + 2] & 0b00001 :
 		bad = False
 		if random_int == 3 :
-			cells[(cell_y * cell_length * width) + cell_x * cell_length + 6] = 1
-			cells[(cell_y * cell_length * width) + ((cell_x - 1) * cell_length) + 4] = 1
+			cells[(cell_y * cell_length * width) + cell_x * cell_length + 2] |= 0b10000
+			cells[(cell_y * cell_length * width) + ((cell_x - 1) * cell_length) + 2] |= 0b00100
 			return (cell_y, cell_x - 1)
 
 	if bad == False :

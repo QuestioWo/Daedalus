@@ -139,10 +139,6 @@ buildCells
 
             ; not necessary to set other values as already default to 0
             ;store r0,2[r7]
-            ;store r0,3[r7]
-            ;store r0,4[r7]
-            ;store r0,5[r7]
-            ;store r0,6[r7]
 
             lea r6,1[r6] ; j++
 
@@ -189,7 +185,9 @@ printCells
 
             add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-            load r11,3[r8] ; load north wall
+            load r11,2[r8]
+            lea r10,2[r0]
+            and r11,r11,r10
 
             cmp r11,r0 ; check if its broken
             jumpne printCells_innerloop_north_else[r0] ; if its not broken, jump
@@ -244,7 +242,9 @@ printCells
 
             add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-            load r11,6[r8] ; load west wall
+            load r11,2[r8]
+            lea r10,16[r0]
+            and r11,r11,r10
 
             cmp r11,r0 ; check if its broken
             jumpne printCells_innerloop_walls_else[r0] ; if its not broken, jump
@@ -268,7 +268,9 @@ printCells
 
             cmp r11,r10 ; check if cell is furthest right
             jumpne printCells_innerloop_walls_notfurthestright[r0] ; if cell isnt furthest right, jump to else
-                load r11,4[r8]
+                load r11,2[r8]
+                lea r10,4[r0]
+                and r11,r11,r10
 
                 cmp r11,r0 ; check if cell has broken east wall
                 jumpne printCells_innerloop_walls_furthestright_nowall[r0] ; if theres no east wall, jump to else
@@ -314,7 +316,9 @@ printCells
                     trap r12,r9,r4 ; print a newline
 
                 printCells_innerloop_south_notfirst
-                load r11,5[r8]
+                load r11,2[r8]
+                lea r10,8[r0]
+                and r11,r11,r10
 
                 cmp r11,r0 ; check if south wall
                 jumpne printCells_innerloop_south_nowall[r0] ; if cell has no south wall, jump to else
@@ -411,7 +415,10 @@ generateMaze
 
         add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-        store r7,2[r8] ; store that the cell is visited
+        load r9,2[r8]
+        lea r7,1[r0]
+        or r9,r9,r7
+        store r9,2[r8] ; store that the cell is visited
 
         generateMaze_recursive_loop
             jal r12,randomNum[r0]
@@ -508,7 +515,9 @@ chooseCell
 
         add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-        load r6,2[r8] ; r6 := chosen_cell.visited
+        load r6,2[r8]
+        lea r11,1[r0]
+        and r6,r6,r11 ; r6 := chosen_cell.visited
 
         cmp r6,r0
 
@@ -522,8 +531,10 @@ chooseCell
                 add r4,r9,r0 ; current_cell_y := cell_y - 1
                 add r5,r2,r0 ; current_cell_x := cell_x
 
-                lea r6,1[r0]
-                store r6,5[r8] ; chosen_cell.south wall is broken
+                load r11,2[r8]
+                lea r6,8[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; chosen_cell.south wall is broken
 
                 load r8,stacklength[r0]
                 lea r8,heap[r8] ; r8 := &heap + stacklength = beginning of cell allocation heap
@@ -537,7 +548,10 @@ chooseCell
 
                 add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-                store r6,3[r8] ; r8 := cell.north wall is broken
+                load r11,2[r8]
+                lea r6,2[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; r8 := cell.north wall is broken
 
                 jump chooseCell_return[r0]
 
@@ -563,7 +577,9 @@ chooseCell
 
         add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-        load r6,2[r8] ; r6 := chosen_cell.visited
+        load r6,2[r8]
+        lea r11,1[r0]
+        and r6,r6,r11 ; r6 := chosen_cell.visited
 
         cmp r6,r0
 
@@ -579,7 +595,10 @@ chooseCell
                 add r4,r1,r0 ; current_cell_y := cell_y
                 add r5,r7,r0 ; current_cell_x := cell_x + 1
 
-                store r6,6[r8] ; r8 := chosen_cell.west wall is broken
+                load r11,2[r8]
+                lea r6,16[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; r8 := chosen_cell.west wall is broken
 
                 load r8,stacklength[r0]
                 lea r8,heap[r8] ; r8 := &heap + stacklength = beginning of cell allocation heap
@@ -593,7 +612,10 @@ chooseCell
 
                 add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-                store r6,4[r8] ; r8 := cell.east wall is broken
+                load r11,2[r8]
+                lea r6,4[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; r8 := cell.east wall is broken
 
                 jump chooseCell_return[r0]
 
@@ -619,7 +641,9 @@ chooseCell
 
         add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-        load r6,2[r8] ; r6 := chosen_cell.visited
+        load r6,2[r8]
+        lea r11,1[r0]
+        and r6,r6,r11 ; r6 := chosen_cell.visited
 
         cmp r6,r0
 
@@ -635,9 +659,10 @@ chooseCell
                 add r4,r9,r0 ; current_cell_y := cell_y + 1
                 add r5,r2,r0 ; current_cell_x := cell_x
 
-                lea r6,1[r0]
-
-                store r6,3[r8] ; r8 := chosen_cell.north wall is broken
+                load r11,2[r8]
+                lea r6,2[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; r8 := chosen_cell.north wall is broken
 
                 load r8,stacklength[r0]
                 lea r8,heap[r8] ; r8 := &heap + stacklength = beginning of cell allocation heap
@@ -651,7 +676,10 @@ chooseCell
 
                 add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-                store r6,5[r8] ; r8 := cell.south wall is broken
+                load r11,2[r8]
+                lea r6,8[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; r8 := cell.south wall is broken
 
                 jump chooseCell_return[r0]
 
@@ -673,7 +701,9 @@ chooseCell
 
         add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-        load r6,2[r8] ; r6 := chosen_cell.visited
+        load r6,2[r8]
+        lea r11,1[r0]
+        and r6,r6,r11 ; r6 := chosen_cell.visited
 
         cmp r6,r0
 
@@ -689,9 +719,10 @@ chooseCell
                 add r4,r1,r0 ; current_cell_y := cell_y
                 add r5,r7,r0 ; current_cell_x := cell_x + 1
 
-                lea r6,1[r0]
-
-                store r6,4[r8] ; r8 := chosen_cell.east wall is broken
+                load r11,2[r8]
+                lea r6,4[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; r8 := chosen_cell.east wall is broken
 
                 load r8,stacklength[r0]
                 lea r8,heap[r8] ; r8 := &heap + stacklength = beginning of cell allocation heap
@@ -705,7 +736,10 @@ chooseCell
 
                 add r8,r9,r8 ; r8 := beginning of cell of interest = &heap + stacklength + height offset + width offset
 
-                store r6,6[r8] ; r8 := cell.west wall is broken
+                load r11,2[r8]
+                lea r6,16[r0]
+                or r11,r11,r6
+                store r11,2[r8] ; r8 := cell.west wall is broken
 
                 jump chooseCell_return[r0]
 
@@ -736,11 +770,11 @@ width data 4
 seed data 1234
 
 ; constants
-m data 31
-a data 17
-c data 13
+m data 10903
+a data 3
+c data 1
 
-celllength data 7
+celllength data 3
 
 stacklength data 0
 ;cellslength data 0
